@@ -1,0 +1,40 @@
+GAME CODE REVIEW AND ANALYSIS
+----------------------------
+
+GAME OVERVIEW
+This is a simple console-based lane dodging game written in C using Windows-specific
+libraries. The player moves left or right across three lanes to avoid a falling obstacle.
+Background music plays during the game, and a crash sound plays when the player collides
+with an obstacle.
+
+LOGIC AND GAME FLOW
+The game runs inside an infinite loop that constantly updates the screen.
+At each step:
+- The program checks for keyboard input.
+- The obstacle is drawn at its current position.
+- The player is drawn at the bottom of the screen.
+- A collision check is performed.
+- The obstacle moves one step downward.
+
+When the obstacle reaches the bottom, it resets to the top in a random lane.
+If the obstacle reaches the player and both are in the same lane, the game ends.
+
+INPUT HANDLING
+Keyboard input is taken using non-blocking functions so the game does not pause while
+waiting for user input. Only left and right arrow keys are used for movement.
+
+IMPLEMENTATION APPROACH
+The game is written using a simple procedural approach.
+All movement and drawing are handled using basic variables and loop control.
+Windows API functions are used for:
+- Fast screen refreshing
+- Sound playback
+- Sleep-based timing
+
+COLLISION HANDLING
+Collision is detected using a simple condition that compares the obstacle position
+with the player position when the obstacle reaches the player row.
+
+CONCLUSION
+This game demonstrates basic concepts of real-time input, screen refreshing,
+simple animation, and collision detection in a console environment using C.
